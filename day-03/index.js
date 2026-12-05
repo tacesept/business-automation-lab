@@ -4,16 +4,33 @@ const path = require("node:path");
 const BASE_URL = "https://jsonplaceholder.typicode.com";
 
 // Retrieve and validate API responses
+// async function fetchData(endpoint) {
+//   const response = await fetch(`${BASE_URL}/${endpoint}`, {
+//     signal: AbortSignal.timeout(10000),
+//   });
+
+//   if (!response.ok) {
+//     throw new Error(`${endpoint}: HTTP error ${response.status}`);
+//   }
+
+//   const data = await response.json();
+
+//   if (!Array.isArray(data)) {
+//     throw new Error(`${endpoint}: expected an array.`);
+//   }
+
+//   return data;
+// }
+
 async function fetchData(endpoint) {
-  const response = await fetch(`${BASE_URL}/${endpoint}`, {
-    signal: AbortSignal.timeout(10000),
+  const { fetchWithRetry } = await import("../day-04/src/api-client.js");
+
+  const data = await fetchWithRetry(`${BASE_URL}/${endpoint}`, {
+    method: "GET",
+    maxRetries: 3,
+    timeout: 5000,
+    retryDelay: 1000,
   });
-
-  if (!response.ok) {
-    throw new Error(`${endpoint}: HTTP error ${response.status}`);
-  }
-
-  const data = await response.json();
 
   if (!Array.isArray(data)) {
     throw new Error(`${endpoint}: expected an array.`);
