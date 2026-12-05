@@ -75,3 +75,15 @@ error handling.
 
 These manual tests help verify the reliability, data
 integrity and error handling of the application.
+
+## Client Assignment
+
+Imagine I am a small business owner managing a team of employees.
+
+Every day, my manager manually checks our task management system to calculate how many tasks are completed and how many are still pending. I want you to automate this process.
+
+**Your job:** Build a Node.js program that retrieves, validates and processes employee task information, generates a task completion report and handles unexpected API failures.
+
+Use this free practice API:
+
+`https://jsonplaceholder.typicode.com/todos`
